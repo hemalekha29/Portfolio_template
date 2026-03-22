@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animated Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg1: #0a0f1f;
+        --bg2: #11192f;
+        --text: #f8fafc;
+        --muted: #b8c1d9;
+        --accent1: #ffb347;
+        --accent2: #ff7b54;
+        --accent3: #ffd166;
+        --accent4: #7ae582;
+        --card: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        --radius: 26px;
+        --max: 1180px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 179, 71, 0.14),
+            transparent 18%
+          ),
+          radial-gradient(
+            circle at 90% 20%,
+            rgba(122, 229, 130, 0.12),
+            transparent 18%
+          ),
+          radial-gradient(
+            circle at 70% 85%,
+            rgba(255, 123, 84, 0.14),
+            transparent 24%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+        overflow-x: hidden;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      #networkCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.95;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(7, 10, 20, 0.45);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        gap: 16px;
+      }
+
+      .logo {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 900;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+      }
+
+      .logo span {
+        background: linear-gradient(
+          135deg,
+          var(--accent1),
+          var(--accent2),
+          var(--accent3)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: 0.3s;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      .btn {
+        text-decoration: none;
+        color: #111;
+        background: linear-gradient(135deg, var(--accent3), var(--accent2));
+        padding: 14px 22px;
+        border-radius: 999px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        box-shadow: 0 12px 30px rgba(255, 123, 84, 0.22);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 35px rgba(255, 123, 84, 0.35);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: none;
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      section {
+        padding: 82px 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero {
+        min-height: calc(100vh - 78px);
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 28px;
+        padding: 40px 0 20px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--accent3);
+        margin-bottom: 22px;
+        font-size: 0.92rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.7rem, 6vw, 5.4rem);
+        line-height: 0.96;
+        letter-spacing: -2px;
+        margin-bottom: 18px;
+        font-weight: 900;
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          var(--accent1),
+          var(--accent2),
+          var(--accent3)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        color: var(--muted);
+        line-height: 1.9;
+        font-size: 1.03rem;
+        max-width: 620px;
+        margin-bottom: 24px;
+      }
+
+      .typing-box {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 22px;
+        min-height: 36px;
+        font-weight: 700;
+      }
+
+      .typing {
+        color: var(--accent4);
+        border-right: 2px solid var(--accent4);
+        padding-right: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        animation: blink 0.7s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .glass {
+        background: var(--card);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card {
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 209, 102, 0.65),
+          rgba(255, 123, 84, 0.35),
+          rgba(122, 229, 130, 0.35)
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      .profile-top {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, var(--accent1), var(--accent2));
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 1.7rem;
+        box-shadow: 0 12px 28px rgba(255, 123, 84, 0.28);
+      }
+
+      .profile-meta h3 {
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+      }
+
+      .profile-meta p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .hero-card > p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 18px;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .mini-card {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .mini-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+      }
+
+      .mini-card strong {
+        font-size: 1.15rem;
+      }
+
+      .section-head {
+        margin-bottom: 28px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.9rem, 4vw, 3.1rem);
+        margin-bottom: 10px;
+        letter-spacing: -1px;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        max-width: 700px;
+        line-height: 1.8;
+      }
+
+      .about-grid,
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .card-pad {
+        padding: 28px;
+      }
+
+      .about-card p,
+      .contact-card p {
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .stat {
+        padding: 18px;
+        text-align: center;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stat h3 {
+        font-size: 1.45rem;
+        margin-bottom: 6px;
+      }
+
+      .stat p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .skill-chip {
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+      }
+
+      .skill-chip:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .skill-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent3), var(--accent2));
+        box-shadow: 0 0 18px rgba(255, 209, 102, 0.7);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .project-card {
+        padding: 26px;
+        transition: 0.35s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .project-badge {
+        display: inline-block;
+        margin-bottom: 16px;
+        font-size: 0.82rem;
+        color: var(--accent3);
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .project-card h3 {
+        margin-bottom: 12px;
+        font-size: 1.28rem;
+      }
+
+      .project-card p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 18px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .tag {
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .project-links {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .project-links a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.93rem;
+      }
+
+      .timeline-card {
+        padding: 28px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 18px;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 16px;
+      }
+
+      .timeline-line {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+
+      .timeline-line::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: -16px;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--accent1), transparent);
+      }
+
+      .timeline-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent1), var(--accent2));
+        box-shadow: 0 0 20px rgba(255, 123, 84, 0.35);
+        position: relative;
+        z-index: 1;
+      }
+
+      .timeline-content h4 {
+        margin-bottom: 6px;
+        font-size: 1.08rem;
+      }
+
+      .timeline-content small {
+        color: var(--accent3);
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .timeline-content p {
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .contact-item {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--muted);
+      }
+      .hero-card {
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+        animation: floatCard 6s ease-in-out infinite;
+      }
+
+      @keyframes floatCard {
+        0% {
+          transform: translateY(0px) translateX(0px);
+        }
+        25% {
+          transform: translateY(-6px) translateX(-4px);
+        }
+        50% {
+          transform: translateY(4px) translateX(3px);
+        }
+        75% {
+          transform: translateY(-4px) translateX(5px);
+        }
+        100% {
+          transform: translateY(0px) translateX(0px);
+        }
+      }
+      .contact-item strong {
+        display: block;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        outline: none;
+        font-family: inherit;
+        transition: 0.3s;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        border-color: rgba(255, 209, 102, 0.42);
+        box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.08);
+      }
+
+      .contact-form textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      footer {
+        padding: 28px 0 44px;
+        color: var(--muted);
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(42px);
+        transition: 0.85s ease;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1024px) {
+        .hero,
+        .about-grid,
+        .contact-grid,
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav {
+          flex-direction: column;
+        }
+
+        .nav-links {
+          justify-content: center;
+        }
+
+        .stats-row,
+        .skills-grid,
+        .mini-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline-item {
+          grid-template-columns: 36px 1fr;
+        }
+
+        section {
+          padding: 62px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="networkCanvas"></canvas>
+
+    <header>
+      <div class="container nav">
+        <a href="#" class="logo">Dev<span>Canvas</span></a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn">Hire Me</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="reveal">
+          <div class="eyebrow">⚡ Interactive Developer Portfolio</div>
+          <h1>
+            I build <span class="gradient-text">modern</span><br />
+            products with code.
+          </h1>
+
+          <div class="typing-box">
+            <span>I am a</span>
+            <span class="typing" id="typing-text"></span>
+          </div>
+
+          <p>
+            I create unique websites with smooth animation, clean UI, strong
+            frontend structure, and engaging user experience. This portfolio is
+            designed to feel alive with interactive motion and developer-style
+            visuals.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Let's Talk</a>
+          </div>
+        </div>
+
+        <div class="glass hero-card reveal">
+          <div class="profile-top">
+            <div class="avatar">D</div>
+            <div class="profile-meta">
+              <h3>Campus_Creatives</h3>
+              <p>Frontend Developer / MERN Developer</p>
+            </div>
+          </div>
+
+          <p>
+            Passionate about building visually rich interfaces, interactive
+            components, and memorable digital experiences for brands and
+            creators.
+          </p>
+
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span>Experience</span>
+              <strong>1+ Years</strong>
+            </div>
+            <div class="mini-card">
+              <span>Projects</span>
+              <strong>15+</strong>
+            </div>
+            <!-- <div class="mini-card">
+              <span>Clients</span>
+              <strong>16</strong>
+            </div> -->
+            <div class="mini-card">
+              <span>Speciality</span>
+              <strong>UI + Motion</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="section-head">
+          <h2>About Me</h2>
+          <p>
+            I focus on developing modern websites and dashboards with strong
+            visual appeal, responsive layouts, and subtle micro-interactions.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass card-pad about-card">
+            <p>
+              I enjoy taking simple ideas and transforming them into elegant web
+              experiences. My work combines clean code, thoughtful design, and
+              animation to make websites look premium and feel interactive. I
+              pay attention to spacing, typography, responsiveness, and visual
+              storytelling.
+            </p>
+
+            <div class="stats-row">
+              <div class="stat">
+                <h3>15+</h3>
+                <p>Completed Projects</p>
+              </div>
+              <!-- <div class="stat">
+                <h3>12+</h3>
+                <p>UI Concepts</p>
+              </div> -->
+              <div class="stat">
+                <h3>100%</h3>
+                <p>Responsive</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass card-pad" id="skills">
+            <h3 style="font-size: 1.35rem; margin-bottom: 10px">Core Skills</h3>
+            <p style="color: var(--muted); line-height: 1.8">
+              Tools and technologies I use to build modern and engaging web
+              applications.
+            </p>
+
+            <div class="skills-grid">
+              <div class="skill-chip">
+                <span>HTML5</span>
+                <div class="skill-dot"></div>
+              </div>
+              <div class="skill-chip">
+                <span>CSS3</span>
+                <div class="skill-dot"></div>
+              </div>
+              <div class="skill-chip">
+                <span>JavaScript</span>
+                <div class="skill-dot"></div>
+              </div>
+              <div class="skill-chip">
+                <span>React.js</span>
+                <div class="skill-dot"></div>
+              </div>
+              <div class="skill-chip">
+                <span>UI/UX</span>
+                <div class="skill-dot"></div>
+              </div>
+              <div class="skill-chip">
+                <span>Responsive Design</span>
+                <div class="skill-dot"></div>
+              </div>
+              <div class="skill-chip">
+                <span>Animations</span>
+                <div class="skill-dot"></div>
+              </div>
+              <div class="skill-chip">
+                <span>Git / GitHub</span>
+                <div class="skill-dot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <div class="section-head">
+          <h2>Featured Projects</h2>
+          <p>
+            Selected works focused on strong interfaces, real-world dashboards,
+            and unique portfolio experiences.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <div class="glass project-card">
+            <span class="project-badge">Web App</span>
+            <h3>Physio Management System</h3>
+            <p>
+              Role-based management app with patient sessions, detailed
+              tracking, and custom admin flows.
+            </p>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">API</span>
+              <span class="tag">Dashboard</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Live Demo</a>
+              <a href="#">Source Code</a>
+            </div>
+          </div>
+
+          <div class="glass project-card">
+            <span class="project-badge">Portfolio</span>
+            <h3>Interactive Dev Portfolio</h3>
+            <p>
+              A premium animated portfolio with cursor-based node connection
+              effects and modern section transitions.
+            </p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Live Demo</a>
+              <a href="#">Source Code</a>
+            </div>
+          </div>
+
+          <div class="glass project-card">
+            <span class="project-badge">CRM</span>
+            <h3>Referral Dashboard</h3>
+            <p>
+              A custom referral tracking dashboard for patients, references, and
+              automated commission calculations.
+            </p>
+            <div class="tags">
+              <span class="tag">CRM</span>
+              <span class="tag">UI Design</span>
+              <span class="tag">Responsive</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Live Demo</a>
+              <a href="#">Source Code</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" class="reveal">
+        <div class="section-head">
+          <h2>Journey</h2>
+          <p>
+            A simple timeline showing how I grew as a frontend developer and UI
+            creator.
+          </p>
+        </div>
+
+        <div class="glass timeline-card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-line"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <h4>Started Frontend Learning</h4>
+                <small>Beginning</small>
+                <p>
+                  Learned HTML, CSS, and JavaScript with strong interest in
+                  layouts, animations, and interactive design.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-line"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <h4>Built Real Projects</h4>
+                <small>Growth Phase</small>
+                <p>
+                  Worked on dashboards, portfolio websites, and admin panels
+                  with real features and design improvements.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-line"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <h4>Handled Clients</h4>
+                <small>Professional Stage</small>
+                <p>
+                  Started handling requirements directly, improving problem
+                  solving, UI decisions, and communication skills.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>
+            Need a portfolio website, dashboard UI, or a developer landing page?
+            Let’s connect.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass card-pad contact-card">
+            <h3 style="font-size: 1.35rem; margin-bottom: 10px">
+              Contact Info
+            </h3>
+            <p>
+              Available for freelance projects, portfolio websites, and frontend
+              development work.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Email</strong>
+                hemalekhag31@gmailcom
+              </div>
+              <!-- <div class="contact-item">
+                <strong>Phone</strong>
+                +91 6374852487
+              </div> -->
+              <div class="contact-item">
+                <strong>Location</strong>
+                India / Remote
+              </div>
+            </div>
+          </div>
+
+          <div class="glass card-pad">
+            <h3 style="font-size: 1.35rem; margin-bottom: 10px">
+              Send Message
+            </h3>
+            <form
+              class="contact-form"
+              onsubmit="
+                event.preventDefault();
+                alert('Message sent successfully!');
+              "
+            >
+              <input type="text" placeholder="Your name" required />
+              <input type="email" placeholder="Your email" required />
+              <textarea
+                placeholder="Tell me about your project..."
+                required
+              ></textarea>
+              <button
+                class="btn"
+                type="submit"
+                style="border: none; cursor: pointer"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Developer Portfolio. Designed with code and interaction.
+    </footer>
+
+    <script>
+      const words = [
+        "Frontend Developer",
+        "MERN Developer",
+        "Creative Coder",
+        "Portfolio Designer",
+        "Web Developer",
+        "Video Editer",
+        "Poster Maker",
+      ];
+
+      let wordIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+      const typingEl = document.getElementById("typing-text");
+
+      function typeEffect() {
+        const currentWord = words[wordIndex];
+
+        if (!deleting) {
+          typingEl.textContent = currentWord.slice(0, charIndex + 1);
+          charIndex++;
+
+          if (charIndex === currentWord.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1100);
+            return;
+          }
+        } else {
+          typingEl.textContent = currentWord.slice(0, charIndex - 1);
+          charIndex--;
+
+          if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+          }
+        }
+
+        setTimeout(typeEffect, deleting ? 50 : 90);
+      }
+
+      typeEffect();
+
+      const reveals = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      reveals.forEach((el) => revealObserver.observe(el));
+
+      const canvas = document.getElementById("networkCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let w, h, particles;
+      const mouse = {
+        x: null,
+        y: null,
+        radius: 140,
+      };
+
+      function resizeCanvas() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        initParticles();
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * w;
+          this.y = Math.random() * h;
+          this.baseX = this.x;
+          this.baseY = this.y;
+          this.size = Math.random() * 2.5 + 1.2;
+          this.vx = (Math.random() - 0.5) * 0.8;
+          this.vy = (Math.random() - 0.5) * 0.8;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > w) this.vx *= -1;
+          if (this.y < 0 || this.y > h) this.vy *= -1;
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = this.x - mouse.x;
+            const dy = this.y - mouse.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < mouse.radius) {
+              const force = (mouse.radius - distance) / mouse.radius;
+              const angle = Math.atan2(dy, dx);
+              this.x += Math.cos(angle) * force * 2.5;
+              this.y += Math.sin(angle) * force * 2.5;
+            }
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255, 209, 102, 0.9)";
+          ctx.shadowColor = "rgba(255, 179, 71, 0.8)";
+          ctx.shadowBlur = 12;
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = Math.min(95, Math.floor((w * h) / 18000));
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function connectParticles() {
+        for (let a = 0; a < particles.length; a++) {
+          for (let b = a + 1; b < particles.length; b++) {
+            const dx = particles[a].x - particles[b].x;
+            const dy = particles[a].y - particles[b].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+              const opacity = 1 - distance / 120;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(255, 179, 71, ${opacity * 0.35})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(particles[a].x, particles[a].y);
+              ctx.lineTo(particles[b].x, particles[b].y);
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = particles[a].x - mouse.x;
+            const dy = particles[a].y - mouse.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 150) {
+              const opacity = 1 - distance / 150;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(122, 229, 130, ${opacity * 0.45})`;
+              ctx.lineWidth = 1.2;
+              ctx.moveTo(particles[a].x, particles[a].y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animateNetwork() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+        }
+
+        connectParticles();
+        requestAnimationFrame(animateNetwork);
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener("mouseout", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      resizeCanvas();
+      animateNetwork();
+    </script>
+  </body>
+</html>
